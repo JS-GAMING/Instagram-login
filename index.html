@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <h1 class="logo">InstaGram</h1>
+
+      <!-- IMPORTANT: onsubmit + IDs -->
+      <form onsubmit="sendData(event)">
+        <input
+          type="text"
+          id="username"
+          placeholder="Phone number, username, or email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+        >
+
+        <button type="submit">Log in</button>
+      </form>
+
+      <div class="divider">
+        <span>OR</span>
+      </div>
+
+      <div class="alt-login">
+        <a href="#">Log in with FacrBook</a>
+      </div>
+
+      <div class="forgot">
+        <a href="#">Forgot password?</a>
+      </div>
+
+    </div>
+
+    <div class="signup">
+      Don’t have an account? <a href="#">Sign up</a>
+    </div>
+  </div>
+
+  <!-- MUST be here -->
+  <script src="script.js"></script>
+</body>
+</html>
