@@ -1,18 +1,27 @@
 const http = require("http");
 
+const PORT = process.env.PORT || 3000;
+
 const server = http.createServer((req, res) => {
-  let data = "";
 
-  req.on("data", chunk => {
-    data += chunk;
-  });
+  if (req.method === "POST") {
+    let data = "";
 
-  req.on("end", () => {
-    console.log("RECEIVED:", data);
-    res.end("OK");
-  });
+    req.on("data", chunk => {
+      data += chunk;
+    });
+
+    req.on("end", () => {
+      console.log("RECEIVED:", data);
+      res.end("OK");
+    });
+
+  } else {
+    res.end("Server is running");
+  }
+
 });
 
-server.listen(3000, () => {
-  console.log("Server running on port 3000");
+server.listen(PORT, () => {
+  console.log("Server running on port", PORT);
 });
